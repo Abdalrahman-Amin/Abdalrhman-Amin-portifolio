@@ -26,10 +26,10 @@ export function Hero() {
       id="home"
       className="relative flex min-h-svh items-center justify-center overflow-hidden px-4"
     >
-      {/* Background orbs */}
+      {/* Background orbs — smaller blur on mobile for GPU perf */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[var(--accent-color)] opacity-20 blur-[120px]" />
-        <div className="absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-[var(--accent-warm)] opacity-15 blur-[120px]" />
+        <div className="absolute -top-40 -left-40 h-[300px] w-[300px] rounded-full bg-[var(--accent-color)] opacity-20 blur-[80px] sm:h-[500px] sm:w-[500px] sm:blur-[120px]" />
+        <div className="absolute -right-40 -bottom-40 h-[300px] w-[300px] rounded-full bg-[var(--accent-warm)] opacity-15 blur-[80px] sm:h-[500px] sm:w-[500px] sm:blur-[120px]" />
       </div>
 
       {/* Dot grid */}
@@ -56,7 +56,7 @@ export function Hero() {
         </motion.p>
         <motion.h1
           variants={fadeUp}
-          className="font-heading text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
+          className="font-heading text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
         >
           <span className="bg-gradient-to-r from-[var(--accent-color)] to-[var(--accent-warm)] bg-clip-text text-transparent">
             {portfolio.name}
@@ -65,7 +65,7 @@ export function Hero() {
 
         <motion.div
           variants={fadeUp}
-          className="mt-4 flex h-10 items-center justify-center text-xl font-medium text-[var(--foreground-custom)] sm:text-2xl"
+          className="mt-4 flex h-10 items-center justify-center text-lg font-medium text-[var(--foreground-custom)] sm:text-2xl"
         >
           <AnimatedText
             words={[

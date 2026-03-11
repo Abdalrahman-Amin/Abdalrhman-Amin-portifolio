@@ -108,13 +108,13 @@ export function Projects() {
               {other.map((project) => (
                 <div
                   key={project.id}
-                  className="flex items-center justify-between rounded-xl border border-[var(--border-custom)] bg-[var(--surface)] px-5 py-4"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[var(--border-custom)] bg-[var(--surface)] px-4 py-3 sm:px-5 sm:py-4"
                 >
-                  <div>
-                    <p className="font-medium text-[var(--foreground-custom)]">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-[var(--foreground-custom)]">
                       {project.title}
                     </p>
-                    <div className="mt-1 flex gap-2">
+                    <div className="mt-1 flex flex-wrap gap-x-2 gap-y-1">
                       {project.tech.map((t) => (
                         <span
                           key={t}

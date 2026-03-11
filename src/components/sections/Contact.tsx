@@ -40,9 +40,9 @@ export function Contact() {
           <motion.a
             variants={fadeUp}
             href={`mailto:${portfolio.email}`}
-            className="flex items-center gap-2 text-[var(--accent-color)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] rounded"
+            className="flex items-center gap-2 text-[var(--accent-color)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] rounded break-all text-sm sm:text-base"
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="h-4 w-4 shrink-0" />
             {portfolio.email}
           </motion.a>
 

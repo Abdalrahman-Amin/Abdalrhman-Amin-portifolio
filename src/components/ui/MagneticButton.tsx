@@ -1,8 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { type MouseEvent, type ReactNode, useRef } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -18,30 +17,42 @@ export function MagneticButton({
   href,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   function handleMouseMove(e: MouseEvent) {
-    if (!ref.current) return;
+    if (isTouchDevice || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    x.set((e.clientX - centerX) * 0.3);
-    y.set((e.clientY - centerY) * 0.3);
+    setOffset({
+      x: (e.clientX - centerX) * 0.3,
+      y: (e.clientY - centerY) * 0.3,
+    });
   }
 
   function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
+    setOffset({ x: 0, y: 0 });
   }
 
   const Comp = href ? "a" : "button";
 
   return (
-    <div ref={ref} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
-      <motion.div style={{ x: springX, y: springY }}>
+    <div
+      ref={ref}
+      onMouseMove={isTouchDevice ? undefined : handleMouseMove}
+      onMouseLeave={isTouchDevice ? undefined : handleMouseLeave}
+    >
+      <div
+        style={{
+          transform: `translate(${offset.x}px, ${offset.y}px)`,
+          transition: "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        }}
+      >
         <Comp
           href={href}
           onClick={onClick}
@@ -55,7 +66,7 @@ export function MagneticButton({
         >
           {children}
         </Comp>
-      </motion.div>
+      </div>
     </div>
   );
 }

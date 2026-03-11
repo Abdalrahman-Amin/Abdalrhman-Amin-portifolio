@@ -33,6 +33,7 @@ export function About() {
                 alt={portfolio.name}
                 width={380}
                 height={380}
+                sizes="(max-width: 768px) 280px, 380px"
                 className="relative rounded-2xl border border-[var(--border-custom)] object-cover -rotate-2 transition-transform group-hover:rotate-0"
                 priority
               />
@@ -51,16 +52,16 @@ export function About() {
             </p>
 
             {/* Stats */}
-            <div className="mt-8 grid grid-cols-3 gap-4">
+            <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-[var(--border-custom)] bg-[var(--surface)] p-4 text-center"
+                  className="rounded-xl border border-[var(--border-custom)] bg-[var(--surface)] p-3 text-center sm:p-4"
                 >
-                  <p className="font-heading text-2xl font-bold text-[var(--accent-color)]">
+                  <p className="font-heading text-xl font-bold text-[var(--accent-color)] sm:text-2xl">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs text-[var(--muted-custom)]">
+                  <p className="mt-1 text-[10px] text-[var(--muted-custom)] sm:text-xs">
                     {stat.label}
                   </p>
                 </div>

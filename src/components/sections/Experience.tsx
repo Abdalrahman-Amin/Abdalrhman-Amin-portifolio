@@ -26,17 +26,17 @@ export function Experience() {
           {portfolio.experience.map((exp, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="relative mb-12 pl-12 sm:pl-0"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="relative mb-10 pl-10 sm:mb-12 sm:pl-0"
             >
               {/* Dot */}
-              <div className="absolute left-2.5 top-1 h-3 w-3 rounded-full border-2 border-[var(--accent-color)] bg-[var(--background-custom)] sm:left-1/2 sm:-translate-x-1/2" />
+              <div className="absolute left-2 top-1 h-3 w-3 rounded-full border-2 border-[var(--accent-color)] bg-[var(--background-custom)] sm:left-1/2 sm:-translate-x-1/2" />
 
               {/* Card */}
-              <div className="sm:ml-[55%] rounded-2xl border border-[var(--border-custom)] bg-[var(--surface)] p-6">
+              <div className="rounded-2xl border border-[var(--border-custom)] bg-[var(--surface)] p-5 sm:ml-[55%] sm:p-6">
                 <span className="font-mono text-xs text-[var(--accent-color)]">
                   {exp.period}
                 </span>
